@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#80dff9">
+<title>字词保卫战 · 小猫守果园</title>
+<link rel="icon" href="./art/cat.webp">
+<link rel="preload" href="./art/garden.webp" media="(orientation:landscape)" as="image">
+<link rel="preload" href="./art/tall.webp" media="(orientation:portrait)" as="image">
+<link rel="preload" href="./art/title.webp" as="image">
+<link rel="preload" href="./art/field.webp" media="(orientation:landscape)" as="image">
+<link rel="preload" href="./art/board-tall.webp" media="(orientation:portrait)" as="image">
+<link rel="stylesheet" href="./game.css">
+<script defer src="./words.js"></script>
+<script defer src="./game.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff77e"/><stop offset=".5" stop-color="#ffdd29"/><stop offset="1" stop-color="#ff9309"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9470"/><stop offset=".45" stop-color="#ff563b"/><stop offset="1" stop-color="#e33124"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#7cd8ff"/><stop offset=".52" stop-color="#39a6ff"/><stop offset="1" stop-color="#3466df"/></linearGradient>
+ <linearGradient id="lime" x2="0" y2="1"><stop stop-color="#c3fa35"/><stop offset="1" stop-color="#61c613"/></linearGradient>
+ <symbol id="star" viewBox="0 0 52 52">
+ <path fill="url(#gold)" stroke="#a85405" stroke-width="2.5" d="M22 6Q26-1 30 6L36 17 47 19Q53 20 49 26L40 35 42 45Q43 51 37 49L26 43 15 49Q9 51 10 45L12 35 3 26Q-1 20 5 19L16 17Z"/>
+ <path d="M9 23 19 21 25 10" fill="none" stroke="#fffad9" stroke-width="3.3" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="audio" viewBox="0 0 48 48">
+ <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M5 18H12L21 10Q24 8 24 12V36Q24 40 21 38L12 30H5Z" fill="currentColor"/>
+ <path d="M31 16Q38 24 31 32M37 10Q50 24 37 38" fill="none"/></g></symbol>
+ <symbol id="muted" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H12L21 10Q24 8 24 12V36Q24 40 21 38L12 30H5Z" fill="currentColor"/><path d="m31 19 11 11m0-11L31 30" fill="none"/></g></symbol>
+ <symbol id="help" viewBox="0 0 48 48"><path d="M13 16C14 3 36 3 35 17 35 24 24 23 24 30" stroke="currentColor" stroke-width="7.8" stroke-linecap="round" fill="none"/><circle cx="24" cy="40" r="4.4" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 48 48"><g fill="currentColor"><rect x="9" y="7" width="11" height="34" rx="4"/><rect x="28" y="7" width="11" height="34" rx="4"/></g></symbol>
+ <symbol id="home" viewBox="0 0 48 48"><path fill="currentColor" d="M3 21 21 5Q24 2 27 5L45 21Q49 26 42 26H40V40Q40 44 36 44H29V30H19V44H12Q8 44 8 40V26H6Q0 26 3 21"/></symbol>
+ <symbol id="close" viewBox="0 0 48 48"><path d="m11 11 26 26m0-26L11 37" stroke="currentColor" stroke-linecap="round" stroke-width="8"/></symbol>
+ <symbol id="play" viewBox="0 0 48 48"><path d="M9 9Q9 3 15 6L41 21Q46 24 41 27L15 42Q9 45 9 39Z" stroke="currentColor" fill="white" stroke-linejoin="round" stroke-width="3.5"/></symbol>
+ <symbol id="check" viewBox="0 0 48 48"><path d="m9 25 10 10 20-22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" fill="none"/></symbol>
+ <symbol id="heart" viewBox="0 0 48 48"><path d="M24 43C21 41 2 29 2 17 2 3 17 0 24 11 31 0 46 3 46 17 46 29 27 41 24 43Z" stroke="#a63b20" stroke-width="3" fill="url(#red)"/><path d="M9 17Q9 12 14 12" stroke="#ffede8" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="bulb" viewBox="0 0 48 48"><g stroke-linecap="round" stroke-linejoin="round"><path d="M19 33Q18 30 14 26C7 17 14 7 24 7S41 17 34 26Q30 30 29 33Z" fill="url(#gold)" stroke="#9c4b0f" stroke-width="2.7"/><path d="M20 37H28M22 42H26" stroke="#894717" stroke-width="4"/><path d="M16 19Q16 14 21 13" stroke="#fffdea" stroke-width="3.5" fill="none"/><path d="M6 12 3 10M12 6 10 3M42 12 45 10M36 6 38 3M6 24 3 25M42 24 45 25" stroke="#e89704" stroke-width="3"/></g></symbol>
+ <symbol id="book" viewBox="0 0 64 64">
+ <g stroke="#623414" stroke-width="3" stroke-linejoin="round">
+ <path d="M3 14Q5 9 30 17L34 17Q59 9 61 14V53Q48 51 36 57Q32 61 28 57Q16 51 3 53Z" fill="url(#red)"/>
+ <path d="M8 8Q23 8 32 15Q41 8 56 8V46Q42 45 32 52Q22 45 8 46Z" fill="#ffe6a2"/><path d="M9 9Q23 9 32 16Q41 9 55 9V40Q43 40 32 47Q21 40 9 40Z" fill="#fffbed" stroke="none"/><path d="M32 16V50" stroke-width="2"/></g>
+ <path d="M14 19 25 22M14 26 25 29M14 33 21 35" stroke="#cc9658" stroke-width="3" stroke-linecap="round"/>
+ <use href="#star" x="34" y="15" width="21" height="21"/>
+ </symbol>
+ <symbol id="han" viewBox="0 0 72 72">
+ <g transform="rotate(-9 36 36)" stroke-linejoin="round">
+ <path d="M11 56V14Q11 6 20 6H59Q62 6 62 10V61Q62 66 57 66H20Q11 66 11 56" fill="#db3323" stroke="#7c3015" stroke-width="3"/>
+ <path d="M17 52H59V62H19Q10 61 17 52" fill="#fffcec" stroke="#953c12" stroke-width="2.4"/>
+ <path d="M60 58H23" stroke="#e1bb83" stroke-width="2"/>
+ <path d="M11 56V14Q11 6 20 6H59Q63 6 63 10V49Q63 53 59 53H19Q12 53 11 56Z" fill="url(#red)" stroke="#7f3112" stroke-width="3"/>
+ <path d="M16 46V14Q16 10 21 10H56" fill="none" stroke="#ffb089" stroke-width="3" stroke-linecap="round"/>
+ <path d="M22 8V51" stroke="#d23e1f" stroke-width="2.5"/>
+ <path d="M38 55H49V69L44 66 38 69Z" fill="#ffda27" stroke="#a34a10" stroke-width="1.8"/>
+ <path d="M41 16 43 20M29 27V22H55V27M35 29H49L42 35V43H38M29 36H55" fill="none" stroke="#fffdea" stroke-width="4" stroke-linecap="round"/></g>
+ </symbol>
+ <symbol id="abc" viewBox="0 0 76 72">
+ <g stroke-width="2.6" stroke-linejoin="round">
+ <g transform="rotate(5 39 24)"><rect x="21" y="4" width="34" height="35" fill="url(#red)" rx="6" stroke="#89311a"/><path d="M26 13Q26 9 30 9H48" stroke="#ffbfa5" fill="none"/><path d="M31 30 37.5 13H39L46 30M34 25H43" fill="none" stroke="white" stroke-linecap="round" stroke-width="4.5"/></g>
+ <g transform="rotate(-7 21 49)"><rect x="4" y="33" width="34" height="34" rx="6" stroke="#13539e" fill="url(#blue)"/><path d="M8 42Q8 37 14 37H30" stroke="#b5ebff" fill="none"/><path d="M15 41H22C31 41 29 50 22 50H15 22C31 50 31 59 22 59H15Z" fill="none" stroke="white" stroke-width="4"/></g>
+ <g transform="rotate(8 55 50)"><rect x="37" y="34" width="34" height="33" rx="6" stroke="#4c8218" fill="url(#lime)"/><path d="M41 42Q41 38 46 38H64" stroke="#e2ff97" fill="none"/><path d="M61 44C44 33 43 67 61 57" fill="none" stroke="white" stroke-linecap="round" stroke-width="4.5"/></g></g>
+ </symbol>
+</defs>
+</svg>
+<main id="app">
+ <section id="menu" aria-label="选择游戏">
+   <div class="scenery"></div>
+   <div class="top">
+    <button class="tool book" id="library"><svg><use href="#book"/></svg>字词本</button>
+    <div class="tools">
+     <button class="tool sound" aria-label="关闭声音"><svg><use href="#audio"/></svg></button>
+     <button class="tool" id="helpBtn" aria-label="游戏玩法"><svg><use href="#help"/></svg></button>
+    </div>
+   </div>
+   <div class="scene">
+    <h1 class="title"><img src="./art/title.webp" alt="字词保卫战" draggable="false"><i class="glint"></i><i class="glint"></i></h1>
+    <div class="cast" aria-hidden="true">
+      <div class="actor hero"><img draggable="false" src="./art/cat.webp" alt=""><i class="glint"></i><i class="glint"></i></div>
+      <div class="actor buddy"><img draggable="false" src="./art/pumpkin.webp" alt=""><span class="bubble">月</span></div>
+      <div class="actor leader"><img draggable="false" src="./art/mint.webp" alt=""><span class="bubble">日</span></div>
+    </div>
+    <div class="choices">
+     <div class="subjects" role="group" aria-label="学习内容">
+      <button class="subject" data-sub="zh" aria-pressed="true"><svg><use href="#han"/></svg>认汉字<span class="tick"><svg><use href="#check"/></svg></span></button>
+      <button class="subject" data-sub="en" aria-pressed="false"><svg><use href="#abc"/></svg>学英语<span class="tick"><svg><use href="#check"/></svg></span></button>
+     </div>
+     <div class="ages" role="group" aria-label="选择年龄">
+      <button data-age="0" aria-pressed="true">3–5 岁</button><button data-age="1" aria-pressed="false">6–7 岁</button><button data-age="2" aria-pressed="false">8–10 岁</button>
+     </div>
+     <button id="start" class="start"><svg><use href="#play"/></svg><span>开始游戏</span></button>
+    </div>
+   </div>
+ </section>
+ <section id="battle" hidden aria-label="保卫果园">
+   <div id="hud">
+    <div class="tools">
+     <button class="tool" id="goHome" aria-label="返回首页"><svg><use href="#home"/></svg></button>
+     <div id="levelName" class="label"></div>
+    </div>
+    <div id="score" class="label"><svg><use href="#star"/></svg><div class="meter"><div id="fill"></div></div><span id="count"></span></div>
+    <div class="tools"><div id="hearts"></div>
+     <button class="tool sound" aria-label="关闭声音"><svg><use href="#audio"/></svg></button>
+     <button class="tool" id="pauseBtn" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+    </div>
+   </div>
+   <div id="lanes"></div>
+   <div id="deck">
+    <button id="hint" class="label" aria-label="提示，点亮匹配的卡片"><svg><use href="#bulb"/></svg><span id="tip" aria-live="polite"></span></button>
+    <div id="cards" role="group" aria-label="字词卡"></div>
+   </div>
+ </section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="panelInner">
+  <button id="dismiss" class="tool" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <div id="content"></div>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
