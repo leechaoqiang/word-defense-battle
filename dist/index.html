@@ -12,7 +12,15 @@
 <link rel="preload" href="./art/field.webp" media="(orientation:landscape)" as="image">
 <link rel="preload" href="./art/board-tall.webp" media="(orientation:portrait)" as="image">
 <link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./garden.css">
 <script defer src="./words.js"></script>
+<script defer src="./sh-chinese.js"></script>
+<script defer src="./sh-english.js"></script>
+<script defer src="./sh-english-23.js"></script>
+<script defer src="./sh-english-45.js"></script>
+<script defer src="./lessons.js"></script>
+<script defer src="./garden.js"></script>
+<script defer src="./progress.js"></script>
 <script defer src="./game.js"></script>
 </head>
 <body>
@@ -22,9 +30,78 @@
  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9470"/><stop offset=".45" stop-color="#ff563b"/><stop offset="1" stop-color="#e33124"/></linearGradient>
  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#7cd8ff"/><stop offset=".52" stop-color="#39a6ff"/><stop offset="1" stop-color="#3466df"/></linearGradient>
  <linearGradient id="lime" x2="0" y2="1"><stop stop-color="#c3fa35"/><stop offset="1" stop-color="#61c613"/></linearGradient>
+ <linearGradient id="petal" x2=".2" y2="1"><stop stop-color="#fff6aa"/><stop offset=".38" stop-color="#ffb1a1"/><stop offset="1" stop-color="#ff4770"/></linearGradient>
+ <linearGradient id="iceBlue" x2=".25" y2="1"><stop stop-color="#ebffff"/><stop offset=".42" stop-color="#60e8ff"/><stop offset="1" stop-color="#4d79fa"/></linearGradient>
+ <radialGradient id="lampGold" cx=".45" cy=".55" r=".56"><stop stop-color="#fffef3"/><stop offset=".4" stop-color="#fff370"/><stop offset="1" stop-color="#ff8016"/></radialGradient>
+ <symbol id="sun" viewBox="0 0 64 64">
+  <path d="m32 2 7 10 11-5-1 13 12 2-7 10 7 10-12 2 1 13-11-5-7 10-7-10-11 5 1-13-12-2 7-10-7-10 12-2-1-13 11 5Z" fill="#ffc11c" stroke="#a6530c" stroke-width="3.4" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="18" fill="url(#gold)" stroke="#f5820d" stroke-width="2"/>
+  <path d="M20 30Q22 21 31 20" stroke="#fffce5" stroke-width="5" stroke-linecap="round" fill="none"/>
+ </symbol>
+ <symbol id="crown" viewBox="0 0 64 48">
+  <path d="M6 10 22 23 32 5 42 23 58 10 52 40Q32 36 12 40Z" fill="url(#gold)" stroke="#904112" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#fff481" stroke="#904112" stroke-width="3"><circle cx="6" cy="10" r="4"/><circle cx="32" cy="5" r="4"/><circle cx="58" cy="10" r="4"/></g>
+  <path fill="#f34838" d="m32 19 6 8-6 7-6-7Z"/>
+ </symbol>
+ <symbol id="leaves" viewBox="0 0 96 96">
+  <g fill="url(#lime)" stroke="#34621e" stroke-width="3.6" stroke-linejoin="round">
+   <path d="M47 83Q17 96 7 65Q34 56 47 83Z"/><path d="M47 83Q58 55 89 63Q81 95 47 83Z"/>
+   <path d="M31 79Q47 63 66 79Q49 101 31 79Z"/>
+  </g>
+  <path fill="none" d="M14 68Q25 65 31 71M80 66Q70 64 63 70" stroke="#edff91" stroke-width="4" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="sprout" viewBox="0 0 64 64">
+  <g stroke="#375824" stroke-width="3.4" stroke-linejoin="round">
+   <path d="M34 53Q34 40 27 30M33 42Q32 28 42 23" stroke-width="6" fill="none"/>
+   <path fill="url(#lime)" d="M33 39Q6 41 5 14Q33 14 33 39ZM35 31Q29 8 59 6Q60 32 35 31Z"/>
+  </g>
+  <path d="M13 20Q24 21 27 29M40 21Q43 15 52 13" fill="none" stroke="#efff91" stroke-width="4" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="plantEyes" viewBox="0 0 96 96">
+  <g fill="#58263a"><ellipse cx="34" cy="52" rx="4.5" ry="6.2"/><ellipse cx="62" cy="52" rx="4.5" ry="6.2"/></g>
+  <g fill="white"><circle cx="33" cy="50" r="1.7"/><circle cx="61" cy="50" r="1.7"/></g>
+  <g fill="#ff6d7e" opacity=".7"><ellipse cx="25" cy="60" rx="5" ry="3"/><ellipse cx="71" cy="60" rx="5" ry="3"/></g>
+  <path d="M42 58Q48 66 54 58" fill="none" stroke="#683330" stroke-width="3.4" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="ice" viewBox="0 0 96 96">
+  <use href="#leaves"/>
+  <path d="M47 29 30 22 32 7 43 14 48 2 55 15 67 8 67 23Z" fill="url(#iceBlue)" stroke="#2e538d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M48 20Q72 18 76 43Q77 55 88 63Q85 72 74 69Q62 81 52 72Q39 84 27 72Q14 79 6 64Q16 55 19 41Q24 19 48 20Z" fill="url(#iceBlue)" stroke="#234e8b" stroke-width="3.8"/>
+  <path d="M24 42Q30 27 47 26M12 64Q20 71 26 65Q37 76 49 67Q62 75 73 64Q79 68 82 64" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <path d="M52 28V43M45 32 59 39M45 39 59 32" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <use href="#plantEyes"/>
+ </symbol>
+ <symbol id="peach" viewBox="0 0 96 96">
+  <use href="#leaves"/>
+  <path d="M47 32Q21 36 16 8Q39 1 47 22Q54 1 79 6Q73 28 47 32Z" fill="url(#lime)" stroke="#386125" stroke-width="3.8"/>
+  <path d="M48 13C57 23 87 16 85 49Q84 76 48 81Q12 77 11 48Q10 26 31 23Q42 21 48 13Z" fill="url(#petal)" stroke="#903727" stroke-width="4"/>
+  <path d="M48 18Q59 25 54 38" stroke="#f5725c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M20 43Q21 33 32 31" fill="none" stroke="#fff9de" stroke-width="6" stroke-linecap="round"/>
+  <use href="#plantEyes"/>
+ </symbol>
+ <symbol id="lamp" viewBox="0 0 96 96">
+  <use href="#leaves"/>
+  <path d="M46 27Q39 10 60 7M61 9Q70 7 69 18" stroke="#426522" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M47 21Q79 21 81 46Q85 76 48 80Q13 76 15 48Q17 23 47 21Z" fill="url(#lampGold)" stroke="#983e10" stroke-width="4"/>
+  <path d="M48 19Q21 10 15 33Q25 34 35 28L35 38Q45 36 49 28Q58 36 66 35L63 26Q73 32 82 30Q72 11 48 19Z" fill="url(#lime)" stroke="#3e6021" stroke-width="3.5" stroke-linejoin="round"/>
+  <path fill="#fffde1" d="m77 2 4 10 11 4-11 4-4 10-4-10-10-4 10-4Z" stroke="#f49c09" stroke-width="2"/>
+  <use href="#plantEyes"/>
+ </symbol>
  <symbol id="star" viewBox="0 0 52 52">
  <path fill="url(#gold)" stroke="#a85405" stroke-width="2.5" d="M22 6Q26-1 30 6L36 17 47 19Q53 20 49 26L40 35 42 45Q43 51 37 49L26 43 15 49Q9 51 10 45L12 35 3 26Q-1 20 5 19L16 17Z"/>
  <path d="M9 23 19 21 25 10" fill="none" stroke="#fffad9" stroke-width="3.3" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="cup" viewBox="0 0 64 64">
+  <g stroke="#7a380e" stroke-width="3.2" stroke-linejoin="round">
+   <path fill="none" stroke-width="8" d="M19 15H6Q6 34 23 34M45 15H58Q58 34 41 34"/>
+   <path fill="none" stroke="#ffd238" stroke-width="3" d="M19 15H6Q6 34 23 34M45 15H58Q58 34 41 34"/>
+   <path fill="url(#gold)" d="M27 37H37Q36 48 44 51H20Q28 48 27 37Z"/>
+   <path fill="url(#gold)" d="M13 8H51Q51 41 32 42Q13 41 13 8Z"/>
+   <rect x="11" y="5" width="42" height="7" rx="3.5" fill="#fff082"/>
+   <rect x="16" y="50" width="32" height="9" rx="3" fill="url(#red)"/>
+  </g>
+  <path fill="#e87000" d="m32 15 3.6 6 7 .9-5.1 5 1.1 7L32 31l-6.6 3 1.1-7-5.1-5 7-.9Z"/>
+  <path stroke="#fffbc7" stroke-width="3" stroke-linecap="round" d="M18 16l1 7M21 53h12"/>
  </symbol>
  <symbol id="audio" viewBox="0 0 48 48">
  <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -69,8 +146,12 @@
  <section id="menu" aria-label="选择游戏">
    <div class="scenery"></div>
    <div class="top">
-    <button class="tool book" id="library"><svg><use href="#book"/></svg>字词本</button>
     <div class="tools">
+     <button class="tool book" id="library"><svg><use href="#book"/></svg>字词本</button>
+     <button class="tool book" id="ranking"><svg><use href="#cup"/></svg>排行榜</button>
+    </div>
+    <div class="tools">
+     <button class="tool book" id="player"><span id="face" aria-hidden="true"></span><svg><use href="#star"/></svg><span id="total"></span></button>
      <button class="tool sound" aria-label="关闭声音"><svg><use href="#audio"/></svg></button>
      <button class="tool" id="helpBtn" aria-label="游戏玩法"><svg><use href="#help"/></svg></button>
     </div>
@@ -79,16 +160,19 @@
     <h1 class="title"><img src="./art/title.webp" alt="字词保卫战" draggable="false"><i class="glint"></i><i class="glint"></i></h1>
     <div class="cast" aria-hidden="true">
       <div class="actor hero"><img draggable="false" src="./art/cat.webp" alt=""><i class="glint"></i><i class="glint"></i></div>
+      <div class="sprouts"><svg><use href="#ice"/></svg><svg><use href="#peach"/></svg><svg><use href="#lamp"/></svg></div>
       <div class="actor buddy"><img draggable="false" src="./art/pumpkin.webp" alt=""><span class="bubble">月</span></div>
       <div class="actor leader"><img draggable="false" src="./art/mint.webp" alt=""><span class="bubble">日</span></div>
     </div>
     <div class="choices">
      <div class="subjects" role="group" aria-label="学习内容">
-      <button class="subject" data-sub="zh" aria-pressed="true"><svg><use href="#han"/></svg>认汉字<span class="tick"><svg><use href="#check"/></svg></span></button>
+      <button class="subject" data-sub="zh" aria-pressed="true"><svg><use href="#han"/></svg><span id="zhLabel">学语文</span><span class="tick"><svg><use href="#check"/></svg></span></button>
       <button class="subject" data-sub="en" aria-pressed="false"><svg><use href="#abc"/></svg>学英语<span class="tick"><svg><use href="#check"/></svg></span></button>
      </div>
-     <div class="ages" role="group" aria-label="选择年龄">
-      <button data-age="0" aria-pressed="true">3–5 岁</button><button data-age="1" aria-pressed="false">6–7 岁</button><button data-age="2" aria-pressed="false">8–10 岁</button>
+     <div class="ages" role="group" aria-label="选择课程">
+      <button id="coursePicker" aria-haspopup="dialog"><span>上海一年级</span></button>
+      <button data-term="0">上册</button><button data-term="1">下册</button>
+      <button data-track="0" hidden>3–5 岁</button><button data-track="1" hidden>6–7 岁</button><button data-track="2" hidden>8–10 岁</button>
      </div>
      <button id="start" class="start"><svg><use href="#play"/></svg><span>开始游戏</span></button>
     </div>
@@ -100,7 +184,11 @@
      <button class="tool" id="goHome" aria-label="返回首页"><svg><use href="#home"/></svg></button>
      <div id="levelName" class="label"></div>
     </div>
-    <div id="score" class="label"><svg><use href="#star"/></svg><div class="meter"><div id="fill"></div></div><span id="count"></span></div>
+    <div id="score" class="label">
+     <span id="sunBank"><svg><use href="#sun"/></svg><b id="sunCount"></b></span>
+     <span id="wave"></span>
+     <div class="meter"><div id="fill"></div></div><span id="count"></span>
+    </div>
     <div class="tools"><div id="hearts"></div>
      <button class="tool sound" aria-label="关闭声音"><svg><use href="#audio"/></svg></button>
      <button class="tool" id="pauseBtn" aria-label="暂停"><svg><use href="#pause"/></svg></button>
