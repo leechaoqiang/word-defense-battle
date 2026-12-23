@@ -338,6 +338,7 @@ $('#helpBtn').onclick=()=>{
     (state.track===0?'':'<div class="guideSeeds">'+Garden.seeds.map(s=>'<div>'+icon(s.id)+s.name+'<small>'+s.effect+'</small></div>').join('')+'</div>')+
     '<p class="rule">'+(state.track===0?'启蒙模式下，小僵尸会停下来等你。':'守住果园的 3 颗爱心。僵尸闯过防线会掉一颗，点错卡片可以再试。')+'</p>'+
     '<p class="rule">通关拿 1 颗星，爱心全满、没有点错各加 1 颗。每次通关都能攒星星，字词本保留每关最好成绩。</p>'+
+    '<p class="rule">每玩满 20 分钟，小猫会陪你休息 3 分钟，听一首唐诗。休息时间到，再点「继续游戏」。</p>'+
     '<p class="rule">点首页的头像切换玩家。点课程名称，选择上海小学一至五年级的上册、下册，或按年龄练习。</p>'+
     '<div class="buttons">'+action('gotIt','知道啦',true)+'</div>');
   $('#gotIt').onclick=dismiss;
@@ -351,6 +352,10 @@ function home(){
 }
 function pause(quit=false){
   if(!game || game.state!=='playing') return;
+  if(rest.play(performance.now()-lastTime,true)) return;
+  showPause(quit);
+}
+function showPause(quit=false){
   game.state='paused';
   cancelAnimationFrame(frame); silence(); board.classList.add('paused');
   const title=quit?'先回首页吗？':'休息一下';
@@ -369,8 +374,9 @@ function resume(){
 $('#goHome').onclick=()=>{click();pause(true);};
 $('#pauseBtn').onclick=()=>{click();pause();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();silence();}});
+window.addEventListener('pagehide',()=>pause());
 document.addEventListener('keydown',e=>{
-  if(e.repeat || e.metaKey || e.ctrlKey || e.altKey || panel.open || !game) return;
+  if(e.repeat || e.metaKey || e.ctrlKey || e.altKey || panel.open || rest.locked || !game) return;
   if(e.key==='Escape'){e.preventDefault();pause();}
   else if(/^[1-5]$/.test(e.key)) (game.run?dinoCards:cards).children[Number(e.key)-1]?.click();
 });
@@ -429,6 +435,7 @@ function updatePlant(t){
 function chooseSeed(t){
   const g=game;
   if(g.state!=='playing' || g.run || g.nextWave>0 || (t.hit && !g.queue.length)) return;
+  if(rest.play(performance.now()-lastTime,true)) return;
   g.state='planting';
   cancelAnimationFrame(frame);silence();click();board.classList.add('paused');
   openPanel('seeds',header('第 '+(t.row+1)+' 路 · 种伙伴')+
@@ -727,6 +734,7 @@ function tick(time){
   const g=game;
   if(!g || g.state!=='playing') return;
   const elapsed=Math.max(0,(time-lastTime)/1000);lastTime=time;
+  if(rest.play(elapsed*1000)) return;
   const dt=Math.min(.1,elapsed);
   const run=g.run;
   if(!run){g.elapsed+=elapsed;g.frozen-=dt;}
@@ -756,6 +764,7 @@ function celebrate(stars){
 }
 function finish(won){
   if(game.state!=='playing') return;
+  rest.play(0,true);
   game.state='finished';board.classList.add('paused');
   silence();
   if(won){
@@ -803,4 +812,21 @@ function showResult(){
   if($('#continue')) $('#continue').onclick=()=>start(next);
 }
 syncMenu();
+const rest=createRestScreen({
+  soundEnabled:()=>state.sound,
+  onLock(){
+    silence();stopNotes();
+    $('#toast').hidden=true;
+    if(game?.state!=='playing') return;
+    game.state='resting';
+    cancelAnimationFrame(frame);
+    board.classList.add('paused');
+  },
+  onRelease(manual){
+    if(game?.state!=='resting') return;
+    // Nobody may be at the screen when the timer expires.
+    if(manual && !document.hidden) resume();
+    else showPause();
+  }
+});
 })();

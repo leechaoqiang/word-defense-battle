@@ -1,0 +1,104 @@
+/* Rest is a separate modal so the board and any open game panel stay intact. */
+#restScreen{
+ width:min(92vw,39em);max-height:92dvh;
+ font-size:clamp(16px,min(2.15vw,2.72dvh),27px);
+ background:linear-gradient(155deg,#fffcef 15%,#fff2c8 85%);
+}
+#restScreen::backdrop{background:#123634a6;backdrop-filter:blur(7px)}
+.restCard{padding:1.25em 1.45em 1.35em}
+.restCard :is(header,footer),.restTimer{display:flex;align-items:center;justify-content:space-between}
+#restTitle{margin:0;font-size:1.58em;line-height:1.23;text-shadow:0 .07em white}
+.restHeading{text-align:left}
+.restHeading p{margin-top:.24em;font-size:.87em;line-height:1.3;color:#915222}
+.restTimer{
+ gap:.25em;background:#e0f4db;color:#245947;border:.083em solid #70aa80;
+ border-radius:2em;padding:.24em .55em;box-shadow:inset 0 .1em #f5fff4,0 .08em #add092;
+ font:900 1.3em/1 ui-rounded,"Arial Rounded MT Bold",Arial,sans-serif;font-variant-numeric:tabular-nums
+}
+.restTimer svg,#parentToggle svg{fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+.restBody{
+ display:grid;grid-template-columns:46% 1fr;gap:1.2em;align-items:center;margin:1em auto 1.15em;
+}
+.restScene{
+ position:relative;overflow:hidden;border-radius:1.2em;aspect-ratio:4/5;
+ box-shadow:0 .16em .22em #7a440e26;align-self:stretch;
+}
+.restScene:after{content:"";position:absolute;inset:0;border:.13em solid #69350e69;border-radius:inherit}
+.restScene img{width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+.restCard h3{font-size:1.58em;margin:0;line-height:1.3;text-shadow:0 .065em white}
+#poemAuthor{font-size:1em;letter-spacing:.08em;color:#955421;margin:.25em auto 1em}
+#verse{
+ font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC",serif;
+ font-size:1.51em;line-height:1.76;font-weight:700;letter-spacing:.125em
+}
+#verse p{
+ position:relative;width:max-content;margin:0 auto;padding-left:1em;border-radius:2em;
+ transition:color .32s,background-color .32s;
+}
+#verse .singing{color:#9b3c05;background:#ffe282}
+#verse .singing:before{
+ content:"♪";position:absolute;left:.42em;top:.2em;font:800 .7em/2 Arial;color:#c36013;
+}
+.restCard footer{padding-top:1em;border-top:.1em dashed #e7be7b}
+.restCard footer button{
+ min-height:2.55em;gap:.38em;border-radius:1.65em;padding:0 1em;
+ font-size:.98em;border:2px solid #ab7434;background:#fff9e3;
+ box-shadow:inset 0 .1em white,0 .16em #e5ad54,0 .22em #884315;
+}
+#restMusic{background:linear-gradient(#eaffb7,#b4e470);border-color:#679232;color:#375d16;box-shadow:inset 0 .1em white,0 .16em #97c04a,0 .22em #527825}
+.restCard footer svg{font-size:1.28em}
+#parentForm{min-width:0}
+#parentForm label{display:block;color:#915222;font-size:.92em;margin:.65em auto}
+#codeHint{font-size:1.7em;letter-spacing:.23em;text-indent:.23em;color:#713611}
+#restCode{
+ font:800 1.5em/1.2 ui-rounded,Arial,sans-serif;min-height:1.88em;letter-spacing:.28em;
+ padding:0 0 0 .28em;color:#474029;background:white;width:min(90%,9em);
+ border:.081em solid #dca151;border-radius:.5em;margin:.5em auto .17em;
+ text-align:center;user-select:text;-webkit-user-select:text;box-shadow:inset 0 .08em #64300c10;
+}
+#restCode::placeholder{font-size:.6em;letter-spacing:.08em;color:#937968;vertical-align:middle}
+#restCode:focus{outline:3px solid #69af9a;outline-offset:2px}
+#codeError{font-size:.85em;min-height:1.7em;color:#b73714;line-height:1.6}
+#parentForm button{font-size:1em;margin:.25em 0}
+@media(max-aspect-ratio:4/5){
+ #restScreen{width:min(91vw,25em);font-size:clamp(16px,min(4.4vw,2.5dvh),26px)}
+ .restCard{padding:1.2em 1em 1.25em}
+ #restTitle{font-size:1.26em}
+ .restHeading p{font-size:clamp(12px,3.45vw,21px)}
+ .restTimer{font-size:1.05em;padding:.32em .49em}
+ .restBody{display:flex;flex-direction:column;gap:1em;margin:.92em auto}
+ .restScene{aspect-ratio:auto;height:min(43vw,23dvh)}
+ #poemAuthor{margin:.18em auto .4em}
+ .restCard h3{font-size:1.47em}
+ #verse{font-size:1.42em;line-height:1.63}
+ .restCard footer{padding-top:.85em}
+ .restCard footer button{font-size:.93em;padding:0 .83em;min-height:2.78em}
+ .restBody:has(#parentForm:not([hidden])) .restScene{display:none}
+ #parentForm{width:100%;padding:.5em 0}
+}
+@media(max-height:650px) and (max-aspect-ratio:4/5){
+ .restCard{padding:.85em .7em 1em}
+ .restBody{gap:.6em;margin:.7em auto}
+ #verse{font-size:1.35em;line-height:1.48}
+ .restScene{height:21dvh}
+ .restCard footer{padding-top:.58em}
+}
+@media(max-height:580px) and (min-aspect-ratio:4/5){
+ #restScreen{font-size:clamp(13px,3.5dvh,18px);width:min(93vw,37em);max-height:91dvh}
+ .restCard{padding:.7em 1em 1em}
+ #restTitle{font-size:1.38em}
+ .restHeading p{display:none}
+ .restTimer{font-size:1.12em}
+ .restBody{gap:.85em;margin:.65em 0;grid-template-columns:43% 1fr}
+ .restScene{aspect-ratio:auto;min-height:54dvh}
+ .restScene img{position:absolute}
+ .restCard h3{font-size:1.42em}
+ #poemAuthor{margin:.05em 0 .25em}
+ #verse{font-size:min(3.6vw,4.9dvh);line-height:1.52}
+ #parentForm label{margin:.3em 0}
+ #restCode{margin:.17em 0;font-size:max(16px,1.35em)}
+ #codeHint{font-size:1.45em}
+ #codeError{min-height:1.48em}
+ .restCard footer{padding-top:.62em}
+ .restCard footer button{min-height:2.35em}
+}

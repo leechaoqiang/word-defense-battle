@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./game.css">
 <link rel="stylesheet" href="./garden.css">
 <link rel="stylesheet" href="./dinosaurs.css">
+<link rel="stylesheet" href="./rest.css">
 <script defer src="./words.js"></script>
 <script defer src="./sh-chinese.js"></script>
 <script defer src="./sh-english.js"></script>
@@ -25,6 +26,9 @@
 <script defer src="./dino-art.js"></script>
 <script defer src="./roar.js"></script>
 <script defer src="./dinosaurs.js"></script>
+<script defer src="./rest-clock.js"></script>
+<script defer src="./poems.js"></script>
+<script defer src="./rest.js"></script>
 <script defer src="./game.js"></script>
 </head>
 <body>
@@ -215,6 +219,40 @@
  <div class="panelInner">
   <button id="dismiss" class="tool" aria-label="关闭"><svg><use href="#close"/></svg></button>
   <div id="content"></div>
+ </div>
+</dialog>
+<dialog id="restScreen" aria-labelledby="restTitle" closedby="none">
+ <div class="restCard">
+  <header>
+   <div class="restHeading">
+    <h2 id="restTitle">小猫陪你歇一歇</h2>
+    <p>玩了 20 分钟啦，闭眼听首诗吧</p>
+   </div>
+   <div class="restTimer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="restTime" role="timer" aria-label="剩余休息时间"></span></div>
+  </header>
+  <div class="restBody">
+   <div class="restScene"><img src="./art/poem-rest.svg" alt="小橘猫在湖边的草地上睡着了"></div>
+   <section id="restReading">
+    <h3 id="poemTitle"></h3>
+    <p id="poemAuthor"></p>
+    <div id="verse"></div>
+   </section>
+   <form id="parentForm" hidden novalidate>
+    <h3>家长解锁</h3>
+    <label for="restCode">请将下面四个字转成数字</label>
+    <div id="codeHint"></div>
+    <input id="restCode" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="输入 4 位数字" aria-describedby="codeHint codeError">
+    <p id="codeError" role="alert"></p>
+    <button type="submit" class="action primary"><span>确认解锁</span></button>
+   </form>
+  </div>
+  <footer>
+   <button id="restMusic"><svg aria-hidden="true"><use href="#audio"/></svg><span>暂停音乐</span></button>
+   <button id="parentToggle" aria-controls="parentForm" aria-expanded="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg><span>家长解锁</span>
+   </button>
+  </footer>
+  <audio id="poemAudio" preload="none" loop></audio>
  </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
