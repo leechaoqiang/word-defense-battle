@@ -50,6 +50,33 @@ test('旧版最佳星数转给第一位玩家，重复载入不会再次累计�
   assert.equal(saved.ranking().length, 0);
 });
 
+test('旧存档从零枚勋章开始，同一玩家跨课程和学科收集，切换玩家独立保存', () => {
+  const p = create({records: {'zh-3-0': 3}});
+  const empty = {rex: 0, spino: 0, raptor: 0, trike: 0, pachy: 0};
+  for (const collection of p.state.medals) assert.deepEqual({...collection}, empty);
+  for (const {id} of GardenProgress.dinosaurs) assert.equal(p.awardMedal(id), 1);
+  Object.assign(p.state, {mode: 'en', track: 12});
+  assert.equal(p.awardMedal('rex'), 2);
+  p.state.player = 5;
+  assert.equal(p.awardMedal('rex'), 1);
+  const saved = reload(p);
+  assert.deepEqual({...saved.state.medals[0]}, {rex: 2, spino: 1, raptor: 1, trike: 1, pachy: 1});
+  assert.deepEqual({...saved.state.medals[5]}, {...empty, rex: 1});
+  assert.equal(saved.awardMedal('rex'), 2);
+  assert.deepEqual([...saved.state.totals], [3, 0, 0, 0, 0, 0]);
+  assert.equal(saved.ranking().length, 0);
+});
+
+test('无效恐龙、损坏的勋章计数不会发奖或覆盖有效收藏', () => {
+  const p = create({medals: [
+    {rex: 4, spino: -2, raptor: 0.8, trike: '2', pachy: Number.MAX_SAFE_INTEGER + 1, other: 1},
+    null
+  ]});
+  for (const id of ['other', '__proto__', 'constructor', ['rex'], null]) assert.equal(p.awardMedal(id), 0);
+  assert.deepEqual({...p.state.medals[0]}, {rex: 4, spino: 0, raptor: 0, trike: 0, pachy: 0});
+  assert.equal(p.state.medals[1].rex, 0);
+});
+
 test('只有一年级的旧存档升级后，玩家、学期、累计星数及两册排名保留', () => {
   const p = reload(create({
     mode: 'en', track: 4, player: 2, sound: false,

@@ -1,0 +1,233 @@
+/* The same gold rim and portrait travel from the lane into the player's collection. */
+.dino-art{
+ display:block;width:100%;height:auto;stroke:#502310;stroke-width:3.5;
+ stroke-linecap:round;stroke-linejoin:round;overflow:visible;
+}
+.dino-mouth{transform-origin:70px 86px;transform:scaleY(.68)}
+.medal{
+ position:relative;display:inline-grid;place-items:center;flex:none;width:1em;height:1em;
+ border:.035em solid #783709;border-radius:50%;background:linear-gradient(#ffef88,#ffad09 64%,#fc8508);
+ box-shadow:inset 0 .027em #fffeed,inset 0 -.04em #e07008,0 .038em #8d4609,0 .075em .02em #6d361336;
+}
+.medal:before{
+ content:"";position:absolute;inset:.074em;border-radius:50%;border:.022em solid #bf6710;
+ background:radial-gradient(circle at 50% 74%,#fffedb,#fff187 57%,#ffb927);
+ box-shadow:0 .02em #ffef72,inset 0 .025em #de7f0f66;
+}
+.medal .dino-art{position:relative;width:86%;filter:drop-shadow(0 .025em #9e470b42);transform:rotate(-9deg)}
+.medal .glint{width:.12em;height:.16em;top:.08em;right:.08em;filter:drop-shadow(0 0 .025em #ffc000)}
+.playRow{display:flex;width:100%;align-items:center;justify-content:center}
+#album{
+ position:absolute;left:calc(100% + 13.4em);bottom:-7.75em;width:12.6em;height:10.7em;
+ isolation:isolate;filter:drop-shadow(0 .35em .04em #47380b40);
+}
+#album .medal{font-size:9em;align-self:flex-start;rotate:7deg}
+#album .medal .dino-art{width:105%;left:-5%;top:-6%}
+#album .ribbon{
+ position:absolute;bottom:.18em;border:.115em solid #7d2c0b;border-radius:.55em;
+ font-size:1.95em;letter-spacing:.025em;line-height:1.15;padding:.15em .52em .23em;
+ font-weight:1000;-webkit-text-stroke:.1em #a5340d;paint-order:stroke fill;
+ color:#ffffe3;text-shadow:0 .09em #9b2d04;
+ background:linear-gradient(#ff9560,#fa5326 44%,#ed3513);box-shadow:inset 0 .12em #ffcd8c,0 .12em #882706;
+}
+#album:before{
+ content:"";position:absolute;width:98%;bottom:1%;height:28%;background:#c83413;
+ clip-path:polygon(0 0,50% 15%,100% 0,94% 50%,100% 100%,50% 90%,0 100%,6% 50%)
+}
+#album:hover .dino-art{transform:rotate(-4deg) scale(1.06)}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
+ #album{left:calc(100% + 10.7em);bottom:-9em}
+}
+@media(max-aspect-ratio:1/1){
+ .playRow{justify-content:space-evenly;margin-top:3.1em;gap:1.3em}
+ .playRow #start{margin:0;width:7.5em;font-size:3.2em}
+ #album{position:relative;bottom:auto;left:auto;font-size:.84em;flex:none}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-aspect-ratio:3/2){
+ #album{font-size:1.1em;bottom:-7.7em}
+}
+
+/* Extra round. Its positions are independent of the number of regular lanes. */
+.dinoTime #lanes,.dinoTime #cards{visibility:hidden}
+.dinoTime #cards{position:absolute}
+#dinoLane{
+ --size:min(33vw,48dvh);--kitten:min(22vw,29dvh);--line:calc(var(--kitten) + 6vw);
+ --foot:10%;--front:calc(var(--line) + var(--size)*.49);--end:calc(98vw - var(--size)*.5);
+ position:absolute;top:13%;height:59%;width:100%;
+}
+#dinoLane:has(#runner):before{
+ content:"";position:absolute;left:var(--line);top:5%;height:90%;width:0;
+ border-left:clamp(4px,.42vw,8px) dashed #ffffe6dd;filter:drop-shadow(0 2px 0 #5c971a80);
+}
+#dinoLane .guard{width:var(--kitten);left:4vw}
+.dinoSign{
+ position:absolute;top:9%;left:calc((var(--line) - 1em)*.5);translate:-50% 0;
+ display:flex;align-items:center;gap:.36em;height:1.83em;padding-right:.68em;white-space:nowrap;
+ font-size:clamp(17px,min(2.2vw,3.6dvh),42px);line-height:1.1;color:#75320d;text-shadow:0 2px #fff8ca;
+ background:linear-gradient(#fff789,#ffbf27);border:.095em solid #803707;border-radius:2em;
+ box-shadow:inset 0 .12em #fffed0,0 .11em #d0720b,0 .19em #803707;
+}
+.dinoSign .medal{font-size:2.28em;margin-left:-.24em}
+.dinoSign>span:not(.medal){display:none}
+#runner{
+ position:absolute;left:calc(var(--front) + (var(--end) - var(--front))*var(--pos,1));translate:-50% 0;
+ width:var(--size);height:calc(var(--size)*180/260);bottom:var(--foot);
+ animation:dashIn .45s ease-out;transition:none;isolation:isolate;
+}
+#runner:before{
+ content:"";position:absolute;bottom:-.7%;left:18%;width:62%;height:10%;
+ background:#4361115c;filter:blur(2px);border-radius:50%;z-index:-1;
+}
+#runner .dino-art{filter:drop-shadow(0 .36dvh .18dvh #65371436)}
+.dinoTag{
+ position:absolute;display:flex;align-items:center;gap:.28em;z-index:1;
+ left:37%;translate:-50% 0;bottom:105%;width:max-content;max-width:31vw;min-width:3em;
+ justify-content:center;font-size:min(4vw,5.3dvh);padding:.18em .55em .23em;
+ background:linear-gradient(white,#fff7ca);border:.074em solid #71390d;border-radius:.59em;
+ box-shadow:inset 0 -.1em #ffdf85,0 .105em #66350c42;
+}
+.dinoTag:after{
+ content:"";position:absolute;bottom:-.22em;left:45%;width:.34em;height:.34em;background:#fff7ca;
+ border:solid #71390d;border-width:0 .074em .074em 0;transform:rotate(45deg);
+}
+.dinoTag svg{font-size:.7em;color:#ac5714}
+.dinoTag b{font-weight:950;line-height:1.08;white-space:normal;text-wrap:balance}
+.dinoTag b[lang=en]{font-family:ui-rounded,"Arial Rounded MT Bold",Arial,sans-serif;overflow-wrap:anywhere}
+.dinoTag.long{font-size:min(3.15vw,4.8dvh)}
+.dinoTag small{display:block;color:#a55315;font:700 .53em/1.3 Arial,sans-serif;margin-bottom:.12em}
+#dinoCards{display:flex;align-items:center;justify-content:center;gap:min(2.3vw,3.3dvh)}
+#battle #dinoCards .card{--card:min(26vw,42dvh);--type:min(5.1vw,6.7dvh)}
+#battle.dinoTime #hint{background:linear-gradient(#fffeed,#ffe98f)}
+#battle.dinoTime #wave{color:#a64b09}
+
+#runner .dino-body{animation:stride .29s ease-in-out infinite;transform-origin:128px 126px}
+#runner .dino-leg{animation:step .58s linear infinite}
+#runner .dino-leg.far{animation-delay:-.29s}
+#runner .dino-arm{animation:swing .58s ease-in-out infinite;transform-origin:118px 113px}
+#runner .dino-tail{animation:wag .58s ease-in-out infinite;transform-origin:177px 102px}
+#runner .dino-head{transform-origin:104px 97px}
+.roaring .dino-head{animation:liftHead .86s ease-out}
+.roaring .dino-mouth{animation:openJaw .85s ease-out}
+.roaring .medal .dino-art{animation:cheer .8s ease-out}
+.soundWaves,.soundWaves:before,.soundWaves:after{
+ position:absolute;display:block;width:1.3em;height:1.3em;left:0;top:0;border:.12em solid transparent;
+ border-left-color:#fffde6;border-radius:100%;
+}
+.soundWaves{display:none;left:-2%;top:45%;font-size:calc(var(--size)*.1);filter:drop-shadow(0 .055em .01em #b25d1d)}
+.soundWaves:before,.soundWaves:after{content:"";left:-.47em;top:-.24em;height:1.6em}
+.soundWaves:after{left:-.84em;top:-.38em;height:1.9em}
+.roaring .soundWaves{display:block;animation:call .42s ease-out 2 both}
+.dust{
+ position:absolute;bottom:6%;left:64%;width:5%;height:6%;border-radius:100%;
+ background:#fff9bb;box-shadow:.7em -.3em #fff9bb,1.25em .1em #ffefad;
+ font-size:calc(var(--size)*.05);animation:scatter .58s infinite;
+}
+#runner.waiting *{animation:none}
+#runner.waiting :is(.dust,.soundWaves){display:none}
+#runner.missed{animation:dashOut .62s ease-in both}
+@keyframes dashIn{from{transform:translateX(115%)}}
+@keyframes dashOut{to{transform:translateX(-100%) scale(.65);opacity:0}}
+@keyframes stride{50%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes step{
+ 0%,100%{transform:rotate(28deg)}
+ 25%{transform:translateY(4px) rotate(0)}
+ 50%{transform:rotate(-31deg)}
+ 75%{transform:translateY(-12px) rotate(-4deg)}
+}
+@keyframes swing{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-22deg)}}
+@keyframes wag{50%{transform:rotate(9deg)}}
+@keyframes liftHead{23%,58%{transform:rotate(10deg) translateY(-2px)}}
+@keyframes openJaw{19%,61%{transform:scaleY(1.23)}}
+@keyframes cheer{23%,58%{transform:rotate(8deg) scale(1.06)}}
+@keyframes call{from{transform:scale(.58);opacity:0}33%{opacity:1}to{transform:translateX(-58%) scale(1.18);opacity:0}}
+@keyframes scatter{from{transform:scale(.24);opacity:.9}to{transform:translate(320%,-110%) scale(1.24);opacity:0}}
+@media(max-aspect-ratio:1/1){
+ #dinoLane{--size:min(40vw,48dvh);--kitten:22vw;--foot:17%;--line:27vw}
+ .dinoSign{font-size:min(3.7vw,3.3dvh);left:15vw;top:13%}
+ .dinoTag{font-size:min(6.4vw,5.1dvh);max-width:44vw;bottom:113%}
+ .dinoTag.long{font-size:min(4.6vw,4dvh)}
+ .dinoTag:has(small){max-width:46vw}
+ #dinoLane .guard{left:2.5vw}
+ #battle #dinoCards .card{--card:29.2vw;--type:min(9vw,6dvh)}
+ #battle #dinoCards{gap:2vw}
+ #battle #dinoCards .card small{font-size:clamp(13px,3.6vw,22px)}
+}
+@media(max-aspect-ratio:4/5){
+ #dinoLane{--size:43vw;--foot:13%;top:18%;height:48%}
+ #dinoLane .guard{bottom:14%}
+ .dinoSign{top:5%;font-size:3.8vw}
+ #battle #dinoCards .card{height:min(26vw,14dvh)}
+ #battle.dinoTime #deck{bottom:6%}
+ .dinoTag{font-size:7.4vw;max-width:49vw}
+ .dinoTag:has(small){max-width:49vw}
+ .dinoTag.long{font-size:5vw}
+}
+@media(max-aspect-ratio:3/5){
+ #dinoLane{--foot:10%}
+ #dinoLane .guard{bottom:11%}
+ #dinoLane:has(#runner):before{top:25%;height:70%}
+ .dinoSign{left:50%;top:1%;font-size:5vw}
+ .dinoSign>span:not(.medal){display:block;color:#b5370b}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .dinoSign{font-size:3.75dvh;left:calc(var(--line)*.5)}
+ #dinoLane{--foot:7%}
+}
+
+/* A quick reward without an extra tap, plus a permanent shelf in the menu. */
+.medalPrize{
+ position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:2.7dvh;isolation:isolate;animation:collect .52s cubic-bezier(.24,.77,.4,1.4) both;
+}
+.medalPrize:before{
+ content:"";position:absolute;z-index:-1;width:min(96vw,80dvh);aspect-ratio:1;
+ background:repeating-conic-gradient(#fffd9999 0 8deg,#fffff526 8deg 18deg);
+ mask-image:radial-gradient(ellipse,#000 4%,transparent 71%);animation:shine 24s linear infinite;
+}
+@keyframes shine{to{transform:rotate(360deg)}}
+.medalPrize .medal{font-size:min(42vw,32dvh);filter:drop-shadow(0 0 .1em #fffd6c)}
+.medalPrize strong{
+ font-size:clamp(22px,min(6.7vw,5dvh),58px);padding:.18em .77em .27em;
+ color:#fffcef;background:linear-gradient(#ffac43,#ff611c 46%,#f34215);border:.1em solid #7c300e;
+ border-radius:2em;box-shadow:inset 0 .1em #ffd995,0 .12em #9b3e12,0 .22em #74310a55;
+ -webkit-text-stroke:.11em #9f3309;paint-order:stroke fill;text-shadow:0 .1em #9f3309;
+}
+.collection{width:min(94vw,40em)}
+.cabinet{display:flex;justify-content:center;flex-wrap:wrap;gap:1em .35em;margin:1.4em auto}
+.cabinet button{width:18.9%;flex-direction:column}
+.cabinet .medal{font-size:6.1em}
+.cabinet button:not(.earned) .medal{filter:grayscale(.8) opacity(.77)}
+.cabinet button:not(.earned):hover .medal,.cabinet .roaring .medal{filter:none}
+.cabinet strong{font-size:1.12em;margin:.6em 0 .21em}
+.cabinet small{font-size:.85em;padding:.1em .62em;color:#916332;background:#ead4a4;border-radius:1em}
+.cabinet .earned small{color:#315b0d;background:#d4f673}
+.collectionTip{line-height:1.55;text-wrap:balance}
+#roundMedals{
+ display:flex;align-items:center;justify-content:center;gap:.8em;
+ padding:.35em 1em;margin:.62em auto;border:2px solid #f3bb52;border-radius:2em;background:#fff7cf;
+}
+#roundMedals>span{display:flex;align-items:center;gap:.24em}
+#roundMedals .medal{font-size:2.28em}
+#roundMedals b{font:900 1.6em/1 Arial;color:#b86219}
+@media(max-width:710px) and (orientation:portrait){
+ .collectionTip span{display:block}
+ .cabinet{gap:1em .4em}
+ .cabinet button{width:31%}
+ .cabinet .medal{font-size:min(22vw,6.8em)}
+ .cabinet strong{font-size:1em}
+ .collection .subhead{margin-bottom:.72em}
+}
+@media(max-width:520px){
+ #roundMedals{font-size:clamp(13px,3.6vw,16px);gap:.55em;padding:.32em .8em}
+ .collection .panelInner{padding-inline:.65em}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .collection .panelInner{padding:.6em .8em 1em}
+ .cabinet{margin:.45em auto}
+ .cabinet .medal{font-size:min(15vw,20dvh)}
+ .cabinet strong{font-size:1em;margin:.28em auto .12em}
+ .collection .action.primary{font-size:1em;min-height:2.2em}
+ .collectionTip,.collection .subhead{font-size:14px;margin:.32em 0}
+ #roundMedals{font-size:14px;margin:.34em auto;padding-block:.16em}
+ #roundMedals .medal{font-size:1.6em}
+}

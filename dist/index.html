@@ -13,6 +13,7 @@
 <link rel="preload" href="./art/board-tall.webp" media="(orientation:portrait)" as="image">
 <link rel="stylesheet" href="./game.css">
 <link rel="stylesheet" href="./garden.css">
+<link rel="stylesheet" href="./dinosaurs.css">
 <script defer src="./words.js"></script>
 <script defer src="./sh-chinese.js"></script>
 <script defer src="./sh-english.js"></script>
@@ -21,10 +22,14 @@
 <script defer src="./lessons.js"></script>
 <script defer src="./garden.js"></script>
 <script defer src="./progress.js"></script>
+<script defer src="./dino-art.js"></script>
+<script defer src="./roar.js"></script>
+<script defer src="./dinosaurs.js"></script>
 <script defer src="./game.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs id="dinoPaint"></defs>
 <defs>
  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff77e"/><stop offset=".5" stop-color="#ffdd29"/><stop offset="1" stop-color="#ff9309"/></linearGradient>
  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9470"/><stop offset=".45" stop-color="#ff563b"/><stop offset="1" stop-color="#e33124"/></linearGradient>
@@ -174,7 +179,10 @@
       <button data-term="0">上册</button><button data-term="1">下册</button>
       <button data-track="0" hidden>3–5 岁</button><button data-track="1" hidden>6–7 岁</button><button data-track="2" hidden>8–10 岁</button>
      </div>
-     <button id="start" class="start"><svg><use href="#play"/></svg><span>开始游戏</span></button>
+     <div class="playRow">
+      <button id="start" class="start"><svg><use href="#play"/></svg><span>开始游戏</span></button>
+      <button id="album" aria-haspopup="dialog" aria-label="恐龙勋章"></button>
+     </div>
     </div>
    </div>
  </section>
@@ -195,9 +203,11 @@
     </div>
    </div>
    <div id="lanes"></div>
+   <div id="dinoLane" hidden></div>
    <div id="deck">
     <button id="hint" class="label" aria-label="提示，点亮匹配的卡片"><svg><use href="#bulb"/></svg><span id="tip" aria-live="polite"></span></button>
     <div id="cards" role="group" aria-label="字词卡"></div>
+    <div id="dinoCards" role="group" aria-label="恐龙字词卡" hidden></div>
    </div>
  </section>
 </main>

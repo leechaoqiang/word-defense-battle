@@ -6,7 +6,7 @@ const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 const art = name => '<img src="./art/'+name+'.webp" draggable="false" alt="">';
 const {tracks,grades}=lessons;
 const faces=['🐱','🐰','🐼','🐿️','🐯','🐬'];
-const {players}=GardenProgress;
+const {players,dinosaurs}=GardenProgress;
 const settings = [
   {lanes:1, cards:3, seconds:18},
   {lanes:2, cards:4, seconds:19},
@@ -15,13 +15,15 @@ const settings = [
 const storeKey = 'garden-defense-v1';
 let save = {};
 try { save = JSON.parse(localStorage.getItem(storeKey)) || {}; } catch {}
-const {state,best,ranking,award}=GardenProgress.create(save,tracks);
+const {state,best,ranking,award,awardMedal}=GardenProgress.create(save,tracks);
 const course=()=>tracks[state.track][state.mode];
 const subject=mode=>mode==='zh'?'语文':'英语';
 let canSave=true;
 let game = null, frame = 0, modal = '', lastTime = 0, toastTimer;
 const menu = $('#menu'), board = $('#battle'), panel = $('#panel');
 const lanes = $('#lanes'), cards = $('#cards'), tip = $('#tip');
+const dinoLane=$('#dinoLane'), dinoCards=$('#dinoCards');
+$('#dinoPaint').innerHTML=DinoArt.defs;
 
 function saveProgress(){
   try { localStorage.setItem(storeKey, JSON.stringify(state)); canSave=true; }
@@ -48,7 +50,25 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>t.hidden=true,2400);
 }
-let audio;
+let audio, stopRoar;
+function soundContext(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return;
+  audio ||= new AC();
+  if(audio.state === 'suspended') audio.resume().catch(()=>{});
+  return audio;
+}
+function roar(species,element){
+  silence();
+  element.classList.remove('roaring');
+  void element.offsetWidth;
+  element.classList.add('roaring');
+  if(!state.sound) return;
+  try {
+    const context=soundContext();
+    if(context) stopRoar=playRoar(context,species.id);
+  } catch {}
+}
 const playingNotes=new Set();
 function stopNotes(){
   for(const note of playingNotes) note.stop();
@@ -57,10 +77,7 @@ function stopNotes(){
 function play(notes, interval=.085, volume=.052){
   if(!state.sound) return;
   try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if(!AC) return;
-    audio ||= new AC();
-    if(audio.state === 'suspended') audio.resume().catch(()=>{});
+    if(!soundContext()) return;
     notes.forEach((n,i)=>{
       const o=audio.createOscillator(), g=audio.createGain(), time=audio.currentTime+i*interval;
       o.type='sine';
@@ -79,6 +96,8 @@ function play(notes, interval=.085, volume=.052){
 const click = ()=>play([590,784],.05,.035);
 let voiceId = 0, praiseTimer;
 function silence(){
+  stopRoar?.();
+  stopRoar=null;
   clearTimeout(praiseTimer);
   voiceId++;
   try { window.speechSynthesis?.cancel(); } catch {}
@@ -130,6 +149,9 @@ function syncMenu(){
   $('#total').textContent=totals[player];
   $('#player').title=players[player]+' · 累计 '+totals[player]+' 颗星，点击切换玩家';
   $('#player').setAttribute('aria-label',$('#player').title);
+  const found=dinosaurs.filter(d=>state.medals[player][d.id]).length;
+  $('#album').setAttribute('aria-label','恐龙勋章，已收集 '+found+' / '+dinosaurs.length+' 种');
+  $('#album').title='每连对 3 题就能挑战恐龙，已收集 '+found+' / '+dinosaurs.length+' 种';
   const example = course()[0].words;
   $('.leader .bubble').textContent = example[0][mode];
   $('.buddy .bubble').textContent = example[1][mode];
@@ -168,7 +190,7 @@ function closePanel(){
   if(panel.open) panel.close();
 }
 function dismiss(){
-  if(modal==='ranking' && game?.state==='finished'){ click();showResult();return; }
+  if((modal==='ranking'||modal==='collection') && game?.state==='finished'){ silence();click();showResult();return; }
   if(modal==='paused'||modal==='quit'||modal==='seeds') resume();
   else if(modal==='result') home();
   else closePanel();
@@ -205,7 +227,7 @@ $('#coursePicker').onclick=()=>{
 function choosePlayer(){
   click();
   openPanel('pick',header('谁来守果园？')+
-    '<p class="subhead">每位小卫士都有自己的星星和闯关进度</p>'+
+    '<p class="subhead">每位小卫士都有自己的星星、勋章和闯关进度</p>'+
     '<div class="players">'+players.map((name,i)=>
       '<button data-player="'+i+'" aria-pressed="'+(state.player===i)+'"><span aria-hidden="true">'+
       faces[i]+'</span>'+name+'<small>'+icon('star')+state.totals[i]+'</small></button>'
@@ -217,6 +239,31 @@ function choosePlayer(){
   };
 }
 $('#player').onclick=choosePlayer;
+function medal(species){
+  return '<span class="medal" aria-hidden="true">'+DinoArt.portrait(species.id)+'<i class="glint"></i></span>';
+}
+$('#album').innerHTML=medal(dinosaurs[0])+'<span class="ribbon">恐龙勋章</span>';
+$('#album').onclick=showMedals;
+function showMedals(){
+  silence();stopNotes();click();
+  const owned=state.medals[state.player];
+  const found=dinosaurs.filter(d=>owned[d.id]).length;
+  const fromGame=game?.state==='finished';
+  openPanel('collection',header('恐龙勋章')+
+    '<p class="subhead">'+players[state.player]+' · 已收集 '+found+' / '+dinosaurs.length+' 种</p>'+
+    '<div class="cabinet">'+dinosaurs.map(({id,name},i)=>
+      '<button data-dino="'+id+'" class="'+(owned[id]?'earned':'')+'" aria-label="'+name+'，'+owned[id]+' 枚，听咆哮">'+
+        medal(dinosaurs[i])+'<strong>'+name+'</strong><small>'+(owned[id]?'× '+owned[id]:'待收集')+'</small></button>'
+    ).join('')+'</div>'+
+    '<p class="collectionTip">每连对 3 题，恐龙就来啦！<span>选对它头顶的字卡，赢得勋章。</span></p>'+
+    '<p class="subhead">'+(state.sound?'点恐龙，听听它怎么叫。':'')+(canSave?'':'当前浏览器无法保存，勋章仅本次有效。')+'</p>'+
+    action('albumBack',fromGame?'返回奖励':'开始游戏',true));
+  $$('[data-dino]').forEach((button,i)=>button.onclick=()=>{
+    if(!state.sound) toast('声音已关闭，点小喇叭开启');
+    roar(dinosaurs[i],button);
+  });
+  $('#albumBack').onclick=fromGame?dismiss:()=>start(nextIndex());
+}
 function duration(run){return (run.tenths/10).toFixed(1)+' 秒';}
 function showRanking(currentOnly=false){
   const list=ranking(currentOnly);
@@ -284,6 +331,8 @@ $('#helpBtn').onclick=()=>{
     '<ol><li>看看小僵尸头顶的名字，点它能听读音。</li>'+
     '<li>点下面写着「'+sample+'」的同名卡片，小猫就会发射星星！</li>'+
     '<li>找不到时，点小灯泡，正确的卡片会发光。</li>'+
+    '<li>每连对 3 题，随机来一只恐龙！选对它头顶的字卡，就能拿到恐龙勋章。'+
+    (state.track===0?'恐龙也会停下来等你。':'恐龙跑到防线前都能再试，错过也不掉爱心。')+'点首页的「恐龙勋章」看收藏。</li>'+
     (state.track===0?'':'<li>点小猫旁的嫩芽种伙伴。答对得 1 点阳光，每连中 3 次再送 1 点。伙伴会守到本关结束。</li>')+
     (tracks[state.track].grade>=2?'<li>最后一波是皇冠挑战！语文看拼音选字词，英语看中文选英文。点对手听读音。</li>':'')+'</ol>'+
     (state.track===0?'':'<div class="guideSeeds">'+Garden.seeds.map(s=>'<div>'+icon(s.id)+s.name+'<small>'+s.effect+'</small></div>').join('')+'</div>')+
@@ -296,6 +345,7 @@ $('#helpBtn').onclick=()=>{
 $('#start').onclick=()=>start(nextIndex());
 function home(){
   cancelAnimationFrame(frame); closePanel();
+  clearDino();
   game=null; board.hidden=true; menu.hidden=false;
   lanes.replaceChildren();cards.replaceChildren();syncMenu();
 }
@@ -322,10 +372,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();si
 document.addEventListener('keydown',e=>{
   if(e.repeat || e.metaKey || e.ctrlKey || e.altKey || panel.open || !game) return;
   if(e.key==='Escape'){e.preventDefault();pause();}
-  else if(/^[1-5]$/.test(e.key)) cards.children[Number(e.key)-1]?.click();
+  else if(/^[1-5]$/.test(e.key)) (game.run?dinoCards:cards).children[Number(e.key)-1]?.click();
 });
 function start(index){
   closePanel(); cancelAnimationFrame(frame); play([523,660,784]);
+  clearDino();
   const level=course()[index], age=tracks[state.track].difficulty;
   const list=shuffle(level.words);
   // Start a new set with a familiar word from the illustrated menu.
@@ -334,7 +385,7 @@ function start(index){
   }
   game={
     state:'playing',level,index,queue:list,wave:0,targets:[],done:0,
-    hearts:3,errors:0,helped:0,streak:0,nextWave:0,elapsed:0,
+    hearts:3,errors:0,helped:0,streak:0,nextWave:0,elapsed:0,run:null,medals:[],
     age,frozen:0,feedback:0,setting:settings[age],sun:2,plants:Array(settings[age].lanes).fill(''),
     waves:Math.ceil(list.length/settings[age].lanes)
   };
@@ -354,8 +405,10 @@ function hud(){
   $('#hearts').setAttribute('aria-label','还剩 '+game.hearts+' 颗爱心');
 }
 function instruction(){
+  if(game.run) return '选对恐龙头顶的字卡，赢勋章！';
   if(game.clue==='py') return '皇冠挑战 · 看拼音选字词';
   if(game.clue!==state.mode) return '皇冠挑战 · 看中文选英文';
+  if(game.streak%3===2) return '再答对 1 题，恐龙就来啦！';
   if(game.age>0 && !game.plants.some(Boolean)) return '点字卡配对，点嫩芽种伙伴';
   return state.mode==='zh'?'点和僵尸名字一样的字卡':'点和僵尸名字一样的单词';
 }
@@ -375,7 +428,7 @@ function updatePlant(t){
 }
 function chooseSeed(t){
   const g=game;
-  if(g.state!=='playing' || g.nextWave>0 || (t.hit && !g.queue.length)) return;
+  if(g.state!=='playing' || g.run || g.nextWave>0 || (t.hit && !g.queue.length)) return;
   g.state='planting';
   cancelAnimationFrame(frame);silence();click();board.classList.add('paused');
   openPanel('seeds',header('第 '+(t.row+1)+' 路 · 种伙伴')+
@@ -415,12 +468,34 @@ function harvest(t){
   mote.onanimationend=()=>mote.remove();
   t.lane.append(mote);
 }
+function drawCards(container,pack,showHints,onPick){
+  const {mode}=state;
+  container.replaceChildren();
+  for(const word of pack){
+    const b=document.createElement('button');
+    b.lang=mode;
+    b.className='card'+(word[mode].length>7?' long':word[mode].length>5?' medium':'');
+    b.innerHTML='<span lang="'+mode+'">'+word[mode]+'</span>'+
+      (showHints?'<small>'+(mode==='zh'?word.py:word.zh)+'</small>':'');
+    b.onclick=()=>onPick(word,b);
+    container.append(b);
+  }
+}
+function shake(b){
+  b.animate([{translate:'0'},{translate:'-6%'},{translate:'6%'},{translate:'-4%'},{translate:'0'}],{duration:330});
+}
+function checkCard(b){
+  b.disabled=true;
+  b.classList.remove('glow','litCard');
+  b.classList.add('right');
+  b.insertAdjacentHTML('beforeend',icon('check'));
+}
 function deal(){
   const g=game, set=g.setting, mode=state.mode;
   const matched=g.queue.splice(0,Garden.waveSize(g.queue.length,set.lanes));
   const pool=g.level.words.filter(w=>!matched.includes(w));
   const pack=shuffle(matched.concat(shuffle(pool).slice(0,set.cards-matched.length)));
-  lanes.replaceChildren();cards.replaceChildren();
+  lanes.replaceChildren();
   g.targets=[]; g.nextWave=0; g.frozen=0; g.wave++;
   const final=!g.queue.length && g.age>0;
   g.clue=final && tracks[state.track].grade>=2 ? Garden.challenge(pack,mode) : mode;
@@ -428,15 +503,7 @@ function deal(){
   $('#wave').textContent=final?'最后一波':'第 '+g.wave+'/'+g.waves+' 波';
   if(final) play([392,523,784],.095,.044);
   sayTip(instruction(),0);
-  for(const word of pack){
-    const b=document.createElement('button');
-    b.lang=mode;
-    b.className='card'+(word[mode].length>7?' long':word[mode].length>5?' medium':'');
-    b.innerHTML='<span lang="'+mode+'">'+word[mode]+'</span>'+
-      (g.clue===mode?'<small>'+(mode==='zh'?word.py:word.zh)+'</small>':'');
-    b.onclick=()=>answer(word,b);
-    cards.append(b);
-  }
+  drawCards(cards,pack,g.clue===mode,answer);
   const names=['mint','pumpkin','bucket'];
   const rows=matched.length;
   lanes.dataset.rows=rows;
@@ -461,7 +528,7 @@ function deal(){
       updatePlant(t);
     }
     foe.onclick=()=>{
-      if(t.hit) return;
+      if(t.hit || g.run) return;
       speak(t.word,true);
       const tag=foe.querySelector('.tag');
       tag.animate([{scale:1},{scale:1.12},{scale:1}],{duration:350});
@@ -482,17 +549,21 @@ function closest(){
   return game.targets.filter(x=>!x.hit).sort((a,b)=>a.progress-b.progress)[0];
 }
 $('#hint').onclick=()=>{
+  if(game.run){
+    if(game.state==='playing' && game.run.active) hintDino();
+    return;
+  }
   const t=closest();if(!t || game.state!=='playing') return;
   if(!t.card.classList.contains('glow')) game.helped++;
   mark(t);speak(t.word);sayTip('找一找「'+t.word[state.mode]+'」');
 };
 function answer(word,b){
   const g=game;
-  if(!g || g.state!=='playing' || b.disabled || !closest()) return;
+  if(!g || g.run || g.state!=='playing' || b.disabled || !closest()) return;
   const t=g.targets.find(x=>x.word===word && !x.hit);
   if(!t){
     g.errors++;g.streak=0;play([330,275]);
-    b.animate([{translate:'0'},{translate:'-6%'},{translate:'6%'},{translate:'-4%'},{translate:'0'}],{duration:330});
+    shake(b);
     const near=closest();near.missed++;
     if(g.age===0 || near.missed>=2){
       mark(near);speak(near.word);sayTip('再试试，找「'+near.word[state.mode]+'」');
@@ -500,19 +571,101 @@ function answer(word,b){
     return;
   }
   t.hit=true;t.fly=.34;g.streak++;
+  g.run=DinoRun.forStreak(g.streak,g.age,g.level.words);
   t.sunGain=Garden.harvest(g.streak);
-  t.foe.disabled=true;b.disabled=true;b.classList.remove('glow','litCard');
-  b.classList.add('right');b.insertAdjacentHTML('beforeend',icon('check'));
+  t.foe.disabled=true;checkCard(b);
   t.lane.querySelector('.guard').classList.add('shoot');
   t.projectile=document.createElement('div');
   t.projectile.className='shot';
   t.projectile.innerHTML=icon('star');
   t.lane.append(t.projectile);
   play([660,988],.06,.04);speak(word);
-  sayTip((g.streak>=3?g.streak+' 连中！':'答对啦！')+' '+word.zh+' · '+word.en);
+  const praise=g.streak>=3?g.streak+' 连中！':'答对啦！';
+  sayTip(praise+(g.run?'恐龙来啦！':' '+word.zh+' · '+word.en));
   if(!closest()){
     for(const card of cards.children) card.disabled=true;
     g.nextWave=g.age===0?1.18:.99;
+  }
+}
+// Keep the current wave's DOM, card order and plants intact during the bonus.
+function enterDino(run){
+  const {word,species}=run, {mode}=state;
+  const others=shuffle(game.level.words.filter(w=>w!==word)).slice(0,2);
+  const pack=shuffle([word,...others]);
+  const label=word[mode];
+  const clue=mode==='zh'?'<small>'+word.py+'</small>'+label:label;
+  lanes.inert=cards.inert=true;
+  dinoLane.hidden=dinoCards.hidden=false;
+  board.classList.add('dinoTime');
+  dinoLane.innerHTML='<div class="dinoSign">'+medal(species)+'<span>'+game.streak+' 连中！</span><strong>'+species.name+'</strong></div>'+
+    '<div class="guard">'+art('cat')+'</div>'+
+    '<button id="runner" aria-label="'+species.name+'，听读 '+label+'">'+
+      '<span class="dinoTag'+(label.length>7?' long':'')+'">'+icon('audio')+'<b lang="'+mode+'">'+clue+'</b></span>'+
+      DinoArt.runner(species.id)+'<i class="soundWaves"></i><i class="dust"></i></button>';
+  drawCards(dinoCards,pack,true,answerDino);
+  run.card=dinoCards.children[pack.indexOf(word)];
+  run.runner=$('#runner');
+  run.runner.onclick=()=>{
+    run.deferRoar();
+    speak(word,true);
+  };
+  sayTip(instruction(),0);
+  roar(species,run.runner);
+}
+function hintDino(){
+  const {card,word}=game.run;
+  card.classList.add('glow');
+  game.run.deferRoar();
+  speak(word);
+  sayTip('找一找「'+word[state.mode]+'」');
+}
+function answerDino(word,button){
+  const g=game, run=g?.run;
+  if(!run || g.state!=='playing' || button.disabled) return;
+  const result=run.answer(word);
+  if(result==='retry'){
+    play([330,275]);shake(button);
+    if(g.age===0 || run.misses>=2) hintDino();
+    else sayTip('再看看恐龙头顶的字卡吧！');
+  }else if(result==='win'){
+    const {species}=run;
+    awardMedal(species.id);
+    g.medals.push(species);
+    saveProgress();
+    checkCard(button);
+    for(const card of dinoCards.children) card.disabled=true;
+    speak(word);play([523,784,1047,1319],.1);
+    dinoLane.innerHTML='<div class="medalPrize" role="status">'+medal(species)+'<strong>获得'+species.name+'勋章！</strong></div>';
+    sayTip('答对啦！ '+word.zh+' · '+word.en,0);
+  }
+}
+function clearDino(){
+  board.classList.remove('dinoTime');
+  lanes.inert=cards.inert=false;
+  dinoLane.hidden=dinoCards.hidden=true;
+  dinoLane.replaceChildren();dinoCards.replaceChildren();
+}
+function tickDino(run,dt){
+  const event=run.advance(dt);
+  if(event==='running') enterDino(run);
+  if(run.active || event==='missed') run.runner.style.setProperty('--pos',run.progress.toFixed(5));
+  if(event==='roar') roar(run.species,run.runner);
+  if(event==='waiting'){
+    run.runner.classList.add('waiting');
+    hintDino();
+    sayTip('恐龙在等你，慢慢找！',0);
+  }
+  if(event==='missed'){
+    silence();
+    run.runner.disabled=true;
+    run.runner.classList.add('missed');
+    for(const card of dinoCards.children) card.disabled=true;
+    sayTip('恐龙跑走啦，下次再试！',0);
+  }
+  if(event==='done'){
+    game.run=null;
+    clearDino();
+    sayTip(instruction(),0);
   }
 }
 function hit(t){
@@ -548,13 +701,7 @@ function breach(t){
   }
   mark(t);
 }
-function tick(time){
-  const g=game;
-  if(!g || g.state!=='playing') return;
-  const elapsed=Math.max(0,(time-lastTime)/1000);lastTime=time;
-  const dt=Math.min(.1,elapsed);
-  g.elapsed+=elapsed;g.frozen-=dt;
-  if(g.feedback>0 && (g.feedback-=dt)<=0) tip.textContent=instruction();
+function tickTargets(g,dt){
   for(const t of g.targets){
     if(t.hit){
       if(t.fly>0){
@@ -564,7 +711,7 @@ function tick(time){
         t.projectile.style.setProperty('--lift',(-Math.sin(Math.PI*p)*.9)+'em');
         if(t.fly<=0)hit(t);
       }else if(t.burst>0 && (t.burst-=dt)<=0) t.foe.hidden=true;
-    } else if(g.frozen<=0 && !t.waited){
+    } else if(!g.run && g.frozen<=0 && !t.waited){
       const outcome=Garden.advance(t,g.plants[t.row],dt);
       position(t);
       if(outcome==='bounce'){
@@ -575,7 +722,20 @@ function tick(time){
       if(g.state!=='playing') return;
     }
   }
-  if(g.nextWave>0 && (g.nextWave-=dt)<=0) {
+}
+function tick(time){
+  const g=game;
+  if(!g || g.state!=='playing') return;
+  const elapsed=Math.max(0,(time-lastTime)/1000);lastTime=time;
+  const dt=Math.min(.1,elapsed);
+  const run=g.run;
+  if(!run){g.elapsed+=elapsed;g.frozen-=dt;}
+  if(g.feedback>0 && (g.feedback-=dt)<=0) tip.textContent=instruction();
+  if(!run || run.phase==='ready') tickTargets(g,dt);
+  if(g.state!=='playing') return;
+  if(run) tickDino(run,dt);
+  // The bonus celebration replaces the usual delay between cleared waves.
+  if(!g.run && g.nextWave>0 && (run || (g.nextWave-=dt)<=0)) {
     if(!g.queue.length){finish(true);return;}
     deal();
   }
@@ -628,10 +788,15 @@ function showResult(){
     summary=art('cat')+header('再来挑战吧！')+
       '<p class="subhead">已击退 '+done+' 只小僵尸，先练练这些字词吧！</p>'+wordButtons(level.words);
   }
+  if(game.medals.length){
+    summary+='<button id="roundMedals" aria-haspopup="dialog">本关获得'+
+      game.medals.map(d=>'<span>'+medal(d)+d.name+'</span>').join('')+'<b aria-hidden="true">›</b></button>';
+  }
   openPanel('result',summary+
     '<div class="buttons">'+action('backMenu','回首页')+action('again','再玩一次',!reward || (full && last))+
     (reward && !(full && last)?action('continue',last?'挑战第 '+(next+1)+' 关':'下一关',true):'')+'</div>');
   wireWords(level.words);
+  if(game.medals.length) $('#roundMedals').onclick=showMedals;
   if(reward) $('#seeRanks').onclick=()=>{silence();stopNotes();click();showRanking();};
   $('#backMenu').onclick=()=>{home();click();};
   $('#again').onclick=()=>start(index);
