@@ -1,0 +1,33 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const packageData = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const mainSource = fs.readFileSync(path.join(root, 'electron', 'main.js'), 'utf8');
+
+test('Electron 入口使用安全的本地 dist 页面和窗口隔离', () => {
+  assert.equal(packageData.main, 'electron/main.js');
+  assert.match(mainSource, /loadFile\(path\.join\(__dirname, '\.\.', 'dist', 'index\.html'\)\)/);
+  assert.match(mainSource, /nodeIntegration:\s*false/);
+  assert.match(mainSource, /contextIsolation:\s*true/);
+  assert.match(mainSource, /sandbox:\s*true/);
+});
+
+test('打包配置包含桌面资源和 macOS/Windows 安装器', () => {
+  const build = packageData.build;
+  assert.equal(build.appId, 'com.worddefensebattle.game');
+  assert.ok(build.files.includes('dist/**/*'));
+  assert.ok(build.files.includes('electron/**/*'));
+  assert.equal(build.directories.output, 'release');
+  assert.equal(build.mac.target[0].target, 'dmg');
+  assert.deepEqual(build.mac.target[0].arch, ['x64', 'arm64']);
+  assert.equal(build.win.target[0].target, 'nsis');
+  assert.deepEqual(build.win.target[0].arch, ['x64']);
+  for (const script of ['web', 'electron', 'dist', 'dist:mac', 'dist:win', 'test']) {
+    assert.equal(typeof packageData.scripts[script], 'string', `缺少 npm run ${script}`);
+  }
+});
