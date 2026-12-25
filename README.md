@@ -84,6 +84,7 @@ macOS 安装包应在 macOS 上构建，Windows 安装包应在 Windows 上构�
 | [art/](dist/art/) | 角色、标题及横竖屏背景图片 |
 | [electron/main.js](electron/main.js) | Electron 窗口和本地 `dist/index.html` 加载入口 |
 | [server.js](server.js) | 仅提供 `dist/` 的本地静态 Web 服务 |
+| [assets/icons/icon-source.png](assets/icons/icon-source.png)、[assets/icons/app.icns](assets/icons/app.icns)、[assets/icons/app.ico](assets/icons/app.ico) | 桌面应用的 macOS 和 Windows 图标 |
 
 音效由浏览器实时合成。中英文朗读取决于设备可用的语音。玩家进度和排行榜保存在当前运行环境的本地存储中，复制源码不会迁移这些记录。
 

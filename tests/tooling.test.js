@@ -31,3 +31,16 @@ test('打包配置包含桌面资源和 macOS/Windows 安装器', () => {
     assert.equal(typeof packageData.scripts[script], 'string', `缺少 npm run ${script}`);
   }
 });
+
+test('打包配置使用项目图标资源', () => {
+  assert.equal(buildIconPath('mac'), 'assets/icons/app.icns');
+  assert.equal(buildIconPath('win'), 'assets/icons/app.ico');
+  for (const icon of [buildIconPath('mac'), buildIconPath('win')]) {
+    assert.ok(fs.statSync(path.join(root, icon)).size > 0, icon);
+  }
+  assert.ok(fs.statSync(path.join(root, 'assets/icons/icon-source.png')).size > 0);
+});
+
+function buildIconPath(platform) {
+  return packageData.build[platform].icon;
+}

@@ -31,6 +31,7 @@
       "package.json"
     ],
     "mac": {
+      "icon": "assets/icons/app.icns",
       "category": "public.app-category.education",
       "target": [
         {
@@ -43,6 +44,7 @@
       ]
     },
     "win": {
+      "icon": "assets/icons/app.ico",
       "target": [
         {
           "target": "nsis",
