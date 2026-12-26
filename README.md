@@ -82,6 +82,7 @@ macOS 安装包应在 macOS 上构建，Windows 安装包应在 Windows 上构�
 | [sh-english.js](dist/sh-english.js)、[sh-english-23.js](dist/sh-english-23.js)、[sh-english-45.js](dist/sh-english-45.js) | 一年级、二至三年级、四至五年级英语词库 |
 | [game.css](dist/game.css)、[garden.css](dist/garden.css) | 页面布局、样式和动画 |
 | [art/](dist/art/) | 角色、标题及横竖屏背景图片 |
+| [cursor-hand.svg](dist/art/cursor-hand.svg) | 鼠标悬停时使用的卡通金手指光标 |
 | [electron/main.js](electron/main.js) | Electron 窗口和本地 `dist/index.html` 加载入口 |
 | [server.js](server.js) | 仅提供 `dist/` 的本地静态 Web 服务 |
 | [assets/icons/icon-source.png](assets/icons/icon-source.png)、[assets/icons/app.icns](assets/icons/app.icns)、[assets/icons/app.ico](assets/icons/app.ico) | 桌面应用的 macOS 和 Windows 图标 |

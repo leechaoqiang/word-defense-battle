@@ -799,7 +799,7 @@ function showResult(){
   }
   if(game.medals.length){
     summary+='<button id="roundMedals" aria-haspopup="dialog">本关获得'+
-      game.medals.map(d=>'<span>'+medal(d)+d.name+'</span>').join('')+'<b aria-hidden="true">›</b></button>';
+      game.medals.map(d=>'<span>'+medal(d)+d.name+'</span>').join('')+'<b class="handHint" aria-hidden="true">'+icon('hand')+'</b></button>';
   }
   openPanel('result',summary+
     '<div class="buttons">'+action('backMenu','回首页')+action('again','再玩一次',!reward || (full && last))+

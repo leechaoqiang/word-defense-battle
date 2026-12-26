@@ -11,14 +11,15 @@
 @supports(height:1dvh){:root{--u:min(1vw,1.66dvh)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-body{background:#85dff8;user-select:none;-webkit-user-select:none}
+body{background:#85dff8;user-select:none;-webkit-user-select:none;cursor:url("./art/cursor-hand.svg") 8 4,pointer}
 #app,#menu,#battle,.scenery{position:absolute;inset:0;overflow:hidden}
 [hidden]{display:none!important}
 svg{display:block;width:1em;height:1em;overflow:visible;flex-shrink:0;pointer-events:none}
-button{position:relative;font:inherit;color:inherit;background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:transform .16s,filter .15s}
+button{position:relative;font:inherit;color:inherit;background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:url("./art/cursor-hand.svg") 8 4,pointer;touch-action:manipulation;white-space:nowrap;transition:transform .16s,filter .15s}
 button:focus-visible{outline:4px solid #168df2;outline-offset:5px}
 button:active{transform:translateY(3px) scale(.97)}
-button:disabled{cursor:default}
+button:disabled{cursor:url("./art/cursor-hand.svg") 8 4,pointer}
+input,textarea{cursor:text}
 img{display:block;pointer-events:none;-webkit-user-drag:none}
 h1,h2,p{margin:0}
 @media(hover:hover){
@@ -191,7 +192,7 @@ h1,h2,p{margin:0}
 .guard,.foe{position:absolute;bottom:var(--foot);display:block;font-size:var(--u);height:auto}
 .guard{width:var(--pet);left:4vw}
 .guard:before{left:13%;width:74%}
-.foe{left:var(--x);translate:-50% 0;width:var(--foew);height:calc(var(--foew)*1.1);cursor:pointer;transition:none;animation:appear .32s ease-out}
+.foe{left:var(--x);translate:-50% 0;width:var(--foew);height:calc(var(--foew)*1.1);cursor:url("./art/cursor-hand.svg") 8 4,pointer;transition:none;animation:appear .32s ease-out}
 .foe img{width:100%;height:100%;position:relative;object-fit:contain;transform-origin:bottom center;animation:walk 1.03s linear infinite}
 .lane:nth-child(2) .foe img{animation-delay:-.58s}
 .lane:nth-child(3) .foe img{animation-delay:-.29s}
@@ -407,7 +408,9 @@ dialog::backdrop{background:#172c2a80;backdrop-filter:blur(4px)}
 #face{font-size:1.26em;line-height:1;text-shadow:none}
 #player svg{width:1.22em}
 #coursePicker{flex:1.9;gap:.33em}
-#coursePicker:after{content:"";width:.38em;height:.38em;border:solid currentColor;border-width:0 .15em .15em 0;transform:translateY(-.11em) rotate(45deg)}
+.handHint{display:inline-flex;align-items:center;justify-content:center;width:1cm;height:1cm;min-width:1cm;min-height:1cm;flex:0 0 1cm;filter:drop-shadow(0 .08em .04em #7d3c0b66);}
+.handHint svg{width:100%;height:100%}
+#roundMedals .handHint{transform:rotate(-90deg)}
 .ages.classic button{font-size:1.43em;letter-spacing:0}
 .classic #coursePicker{flex:1.35}
 .ages button[hidden]+button:before{display:none}
@@ -522,7 +525,7 @@ dialog::backdrop{background:#172c2a80;backdrop-filter:blur(4px)}
  font-size:1.02em;background:#ffe491;box-shadow:inset 0 2px #fff2a9}
 #seeRanks svg{font-size:1.6em}
 .review{color:#895420}
-.review summary{cursor:pointer;padding:.28em;display:list-item;list-style-position:inside}
+.review summary{cursor:url("./art/cursor-hand.svg") 8 4,pointer;padding:.28em;display:list-item;list-style-position:inside}
 .review .study{margin-top:.65em}
 .ranking #panelTitle svg{font-size:1.36em;rotate:-8deg}
 .rankTabs{margin:1em 0 .9em}

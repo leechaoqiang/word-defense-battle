@@ -125,6 +125,11 @@
  <symbol id="check" viewBox="0 0 48 48"><path d="m9 25 10 10 20-22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" fill="none"/></symbol>
  <symbol id="heart" viewBox="0 0 48 48"><path d="M24 43C21 41 2 29 2 17 2 3 17 0 24 11 31 0 46 3 46 17 46 29 27 41 24 43Z" stroke="#a63b20" stroke-width="3" fill="url(#red)"/><path d="M9 17Q9 12 14 12" stroke="#ffede8" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
  <symbol id="bulb" viewBox="0 0 48 48"><g stroke-linecap="round" stroke-linejoin="round"><path d="M19 33Q18 30 14 26C7 17 14 7 24 7S41 17 34 26Q30 30 29 33Z" fill="url(#gold)" stroke="#9c4b0f" stroke-width="2.7"/><path d="M20 37H28M22 42H26" stroke="#894717" stroke-width="4"/><path d="M16 19Q16 14 21 13" stroke="#fffdea" stroke-width="3.5" fill="none"/><path d="M6 12 3 10M12 6 10 3M42 12 45 10M36 6 38 3M6 24 3 25M42 24 45 25" stroke="#e89704" stroke-width="3"/></g></symbol>
+ <symbol id="hand" viewBox="0 0 64 64">
+  <path d="M28 8c0-3 2-5 5-5s5 2 5 5v22l3-5c2-3 6-4 8-2s2 5 0 8l-8 14c-3 5-8 8-14 8h-3c-9 0-16-7-16-16V28c0-3 2-5 5-5s5 2 5 5v4V17c0-3 2-5 5-5s5 2 5 5v15Z" fill="url(#gold)" stroke="#82400b" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M22 32V18M32 30V9M41 34l4-7" fill="none" stroke="#fff7a6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M17 48q7 5 16 4" fill="none" stroke="#f27b0c" stroke-width="3" stroke-linecap="round"/>
+ </symbol>
  <symbol id="book" viewBox="0 0 64 64">
  <g stroke="#623414" stroke-width="3" stroke-linejoin="round">
  <path d="M3 14Q5 9 30 17L34 17Q59 9 61 14V53Q48 51 36 57Q32 61 28 57Q16 51 3 53Z" fill="url(#red)"/>
@@ -179,7 +184,7 @@
       <button class="subject" data-sub="en" aria-pressed="false"><svg><use href="#abc"/></svg>学英语<span class="tick"><svg><use href="#check"/></svg></span></button>
      </div>
      <div class="ages" role="group" aria-label="选择课程">
-      <button id="coursePicker" aria-haspopup="dialog"><span>上海一年级</span></button>
+      <button id="coursePicker" aria-haspopup="dialog"><span>上海一年级</span><span class="handHint" aria-hidden="true"><svg><use href="#hand"/></svg></span></button>
       <button data-term="0">上册</button><button data-term="1">下册</button>
       <button data-track="0" hidden>3–5 岁</button><button data-track="1" hidden>6–7 岁</button><button data-track="2" hidden>8–10 岁</button>
      </div>

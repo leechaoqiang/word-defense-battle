@@ -8,6 +8,10 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const packageData = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const mainSource = fs.readFileSync(path.join(root, 'electron', 'main.js'), 'utf8');
+const indexSource = fs.readFileSync(path.join(root, 'dist', 'index.html'), 'utf8');
+const gameSource = fs.readFileSync(path.join(root, 'dist', 'game.js'), 'utf8');
+const gameCss = fs.readFileSync(path.join(root, 'dist', 'game.css'), 'utf8');
+const cursorSource = fs.readFileSync(path.join(root, 'dist', 'art', 'cursor-hand.svg'), 'utf8');
 
 test('Electron 入口使用安全的本地 dist 页面和窗口隔离', () => {
   assert.equal(packageData.main, 'electron/main.js');
@@ -39,6 +43,20 @@ test('打包配置使用项目图标资源', () => {
     assert.ok(fs.statSync(path.join(root, icon)).size > 0, icon);
   }
   assert.ok(fs.statSync(path.join(root, 'assets/icons/icon-source.png')).size > 0);
+});
+
+test('可操作箭头使用 1 厘米金色手指提示', () => {
+  assert.match(indexSource, /<symbol id="hand"/);
+  assert.match(indexSource, /id="coursePicker"[\s\S]*class="handHint"/);
+  assert.match(gameSource, /class="handHint"/);
+  assert.match(gameCss, /\.handHint\{[^}]*width:1cm;height:1cm/);
+});
+
+test('鼠标悬停使用卡通金手指光标', () => {
+  assert.match(cursorSource, /<linearGradient id="gold"/);
+  assert.match(gameCss, /body\{[^}]*cursor:url\("\.\/art\/cursor-hand\.svg"\)/);
+  assert.match(gameCss, /button\{[^}]*cursor:url\("\.\/art\/cursor-hand\.svg"\)/);
+  assert.match(gameCss, /input,textarea\{cursor:text\}/);
 });
 
 function buildIconPath(platform) {
